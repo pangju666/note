@@ -1,0 +1,149 @@
+```json
+{  
+  "name": "@pangju666/file-viewer",  
+  "private": false,  
+  "version": "1.1.0",  
+  "author": "pangju666",  
+  "description": "基于 Vue3 和 Naive UI 的高集成度文件预览组件",  
+  "license": "Apache-2.0",  
+  "type": "module",  
+  "main": "./dist/index.cjs.js",  
+  "module": "./dist/index.es.js",  
+  "types": "./dist/types/index.d.ts",  
+  "exports": {  
+    ".": {  
+      "types": "./dist/types/index.d.ts",  
+      "import": "./dist/index.es.js",  
+      "require": "./dist/index.cjs.js"  
+    },  
+    "./index.css": "./dist/file-viewer.css",  
+    "./package.json": "./package.json"  
+  },  
+  "files": [  
+    "dist",  
+    "docs-images",  
+    "README.md",  
+    "LICENSE"  
+  ],  
+  "sideEffects": false,  
+  "engines": {  
+    "node": ">=20.19.0"  
+  },  
+  "publishConfig": {  
+    "access": "public"  
+  },  
+  "keywords": [  
+    "vue",  
+    "viewer",  
+    "preview",  
+    "file"  
+  ],  
+  "homepage": "https://github.com/pangju666/file-viewer",  
+  "repository": {  
+    "type": "git",  
+    "url": "git+https://github.com/pangju666/file-viewer.git"  
+  },  
+  "bugs": {  
+    "url": "https://github.com/pangju666/file-viewer/issues"  
+  },  
+  "scripts": {  
+    "prepare": "husky",  
+    "build": "vite build",  
+    "type-check": "vue-tsc --noEmit -p tsconfig.build.json",  
+    "eslint": "eslint . --fix",  
+    "prettier": "prettier --write ./**/*.{html,vue,js,ts,json,md}",  
+    "stylelint": "stylelint ./**/*.{css,less,vue,html} --fix",  
+    "prepublishOnly": "pnpm run build"  
+  },  
+  "peerDependencies": {  
+    "@babylonjs/core": "9.38.1",  
+    "@babylonjs/loaders": "9.38.1",  
+    "@babylonjs/viewer": "^9.38.1",  
+    "@onlyoffice/document-editor-vue": "^1.7.0",  
+    "dxf-viewer": "^1.0.51",  
+    "md-editor-v3": "^7.1.2",  
+    "naive-ui": "^2.45.3",  
+    "three": "^0.186.0",  
+    "video.js": "^8.23.7",  
+    "viewerjs": "^1.15.2",  
+    "vue": "^3.0.0",  
+    "vue3-json-viewer": "^2.4.1"  
+  },  
+  "peerDependenciesMeta": {  
+    "@babylonjs/core": {  
+      "optional": true  
+    },  
+    "@babylonjs/loaders": {  
+      "optional": true  
+    },  
+    "@babylonjs/viewer": {  
+      "optional": true  
+    },  
+    "@onlyoffice/document-editor-vue": {  
+      "optional": true  
+    },  
+    "dxf-viewer": {  
+      "optional": true  
+    },  
+    "md-editor-v3": {  
+      "optional": true  
+    },  
+    "three": {  
+      "optional": true  
+    },  
+    "video.js": {  
+      "optional": true  
+    },  
+    "viewerjs": {  
+      "optional": true  
+    },  
+    "vue3-json-viewer": {  
+      "optional": true  
+    }  
+  },  
+  "dependencies": {  
+    "@vicons/ionicons5": "^0.13.0",  
+    "file-type": "^22.3.0",  
+    "nanoid": "^6.0.2"  
+  },  
+  "devDependencies": {  
+    "@eslint/js": "^10.0.1",  
+    "@stylistic/eslint-plugin": "^6.0.0",  
+    "@types/node": "^26.6.11",  
+    "@types/three": "^0.186.0",  
+    "@typescript-eslint/parser": "^8.0.0",  
+    "@vitejs/plugin-vue": "^6.1.1",  
+    "@vue/tsconfig": "^0.9.1",  
+    "eslint": "^10.16.0",  
+    "eslint-config-prettier": "^10.1.9",  
+    "eslint-plugin-vue": "^10.13.0",  
+    "globals": "^17.15.0",  
+    "husky": "^9.1.7",  
+    "less": "^4.9.1",  
+    "lint-staged": "^17.7.0",  
+    "prettier": "^3.10.2",  
+    "stylelint": "^18.2.0",  
+    "stylelint-config-recommended-less": "^5.0.1",  
+    "stylelint-config-standard": "^41.1.0",  
+    "stylelint-config-standard-vue": "^2.0.0",  
+    "stylelint-order": "^9.0.0",  
+    "typescript": "^5.9.3",  
+    "typescript-eslint": "^8.74.0",  
+    "unplugin-dts": "^1.1.2",  
+    "vite": "^8.4.1",  
+    "vue-eslint-parser": "^10.4.2",  
+    "vue-tsc": "^3.4.1"  
+  },  
+  "lint-staged": {  
+    "*.{js,ts,vue}": [  
+      "eslint --fix --max-warnings=0"  
+    ],  
+    "*.{css,less,vue,html}": [  
+      "stylelint --fix"  
+    ],  
+    "*.{js,ts,vue,json,md,html,css,less}": [  
+      "prettier --write"  
+    ]  
+  }  
+}
+```

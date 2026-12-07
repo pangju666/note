@@ -1,4 +1,4 @@
-```
+```javascript
 viewer = new Viewer("cesium-container", {
     animation: false, //左下角的动画仪表盘
     baseLayerPicker: false, //右上角的图层选择按钮

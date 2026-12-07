@@ -1,4 +1,4 @@
-```
+```javascript
 import {
   Cartesian2,
   Cartographic,

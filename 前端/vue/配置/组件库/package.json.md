@@ -7,14 +7,14 @@
   "description": "基于 Vue3 和 Naive UI 的高集成度文件预览组件",  
   "license": "Apache-2.0",  
   "type": "module",  
-  "main": "./dist/index.cjs.js",  
-  "module": "./dist/index.es.js",  
+  "main": "./dist/index.cjs",  
+  "module": "./dist/index.js",  
   "types": "./dist/types/index.d.ts",  
   "exports": {  
     ".": {  
       "types": "./dist/types/index.d.ts",  
-      "import": "./dist/index.es.js",  
-      "require": "./dist/index.cjs.js"  
+      "import": "./dist/index.js",  
+      "require": "./dist/index.cjs"  
     },  
     "./index.css": "./dist/file-viewer.css",  
     "./package.json": "./package.json"  
@@ -25,7 +25,9 @@
     "README.md",  
     "LICENSE"  
   ],  
-  "sideEffects": false,  
+  "sideEffects": [  
+    "**/*.css"  
+  ],  
   "engines": {  
     "node": ">=20.19.0"  
   },  
@@ -50,10 +52,13 @@
     "prepare": "husky",  
     "build": "vite build",  
     "type-check": "vue-tsc --noEmit -p tsconfig.build.json",  
+    "test": "vitest run",  
+    "test:coverage": "vitest run --coverage",  
+    "story:dev": "histoire dev --host 0.0.0.0",  
     "eslint": "eslint . --fix",  
     "prettier": "prettier --write ./**/*.{html,vue,js,ts,json,md}",  
     "stylelint": "stylelint ./**/*.{css,less,vue,html} --fix",  
-    "prepublishOnly": "pnpm run build"  
+    "prepublishOnly": "pnpm run type-check && pnpm run test && pnpm run build"  
   },  
   "peerDependencies": {  
     "@babylonjs/core": "9.38.1",  
@@ -102,13 +107,18 @@
     }  
   },  
   "dependencies": {  
+    "@pangju666/utils": "file:.yalc/@pangju666/utils",  
     "@vicons/ionicons5": "^0.13.0",  
-    "file-type": "^22.3.0",  
+    "es-toolkit": "^1.53.2",  
     "nanoid": "^6.0.2"  
   },  
   "devDependencies": {  
     "@eslint/js": "^10.0.1",  
-    "@stylistic/eslint-plugin": "^6.0.0",  
+    "@histoire/plugin-vue": "1.0.0-beta.6",  
+    "@vitest/browser": "^4.1.12",  
+    "@vitest/browser-playwright": "^4.1.12",  
+    "@vitest/coverage-v8": "^4.1.12",  
+    "@vue/test-utils": "^2.6.0",  
     "@types/node": "^26.6.11",  
     "@types/three": "^0.186.0",  
     "@typescript-eslint/parser": "^8.0.0",  
@@ -118,9 +128,13 @@
     "eslint-config-prettier": "^10.1.9",  
     "eslint-plugin-vue": "^10.13.0",  
     "globals": "^17.15.0",  
+    "histoire": "1.0.0-beta.6",  
     "husky": "^9.1.7",  
+    "jsdom": "^31.0.1",  
     "less": "^4.9.1",  
     "lint-staged": "^17.7.0",  
+    "naive-ui": "^2.45.3",  
+    "playwright": "^1.65.2",  
     "prettier": "^3.10.2",  
     "stylelint": "^18.2.0",  
     "stylelint-config-recommended-less": "^5.0.1",  
@@ -131,6 +145,9 @@
     "typescript-eslint": "^8.74.0",  
     "unplugin-dts": "^1.1.2",  
     "vite": "^8.4.1",  
+    "vitest": "^4.1.12",  
+    "vitest-browser-vue": "^3.1.0",  
+    "vue": "^3.5.47",  
     "vue-eslint-parser": "^10.4.2",  
     "vue-tsc": "^3.4.1"  
   },  

@@ -1,7 +1,8 @@
 ```typescript
-import { defineConfig } from "vite";  
+import { defineConfig } from "vitest/config";  
 import vue from "@vitejs/plugin-vue";  
 import dts from "unplugin-dts/vite";  
+import { HstVue } from "@histoire/plugin-vue";  
 import { createRequire } from "node:module";  
 import { fileURLToPath } from "node:url";  
   
@@ -47,6 +48,7 @@ export default defineConfig({
     dts({  
       tsconfigPath: "./tsconfig.build.json",  
       include: ["src"],  
+      exclude: ["src/**/*.story.vue"],  
       entryRoot: "src",  
       outDirs: "dist/types",  
     }),  
@@ -66,6 +68,26 @@ export default defineConfig({
     },  
     minify: false,  
     sourcemap: true,  
+  },  
+  histoire: { plugins: [HstVue()] },  
+  test: {  
+    globals: true,  
+    environment: "jsdom",  
+    include: ["test/**/*.test.ts"],  
+    setupFiles: ["test/setup.ts"],  
+    clearMocks: true,  
+    restoreMocks: true,  
+    coverage: {  
+      provider: "v8",  
+      include: ["src/**/*.{ts,vue}"],  
+      exclude: [  
+        "src/**/*.story.vue",  
+        "src/**/*.d.ts",  
+        "src/**/index.ts",  
+        "src/types/**",  
+      ],  
+      reporter: ["text", "html"],  
+    },  
   },  
 });
 ```

@@ -1,0 +1,36 @@
+```text
+.DS_Store  
+node_modules  
+/dist  
+ca  
+  
+# local env files  
+.env.local  
+.env.*.local  
+  
+# Log files  
+npm-debug.log*  
+yarn-debug.log*  
+yarn-error.log*  
+pnpm-debug.log*  
+  
+# Editor directories and files  
+.idea  
+.vscode  
+.vite  
+*.suo  
+*.ntvs*  
+*.njsproj  
+*.sln  
+*.sw?  
+  
+.husky  
+.stylelintcache  
+qodana.yaml  
+src/assets/file  
+yalc.lock  
+  
+coverage、  
+.histoire/dist  
+__screenshots__
+```

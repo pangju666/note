@@ -20,6 +20,7 @@ const externalPkgs = [
   
 const external = (id: string) => {  
   if (/^node:/.test(id)) return true;  
+  if (/\.css$/.test(id)) return false;  
   return externalPkgs.some((p) => id === p || id.startsWith(`${p}/`));  
 };  
   
@@ -49,6 +50,7 @@ export default defineConfig({
       tsconfigPath: "./tsconfig.build.json",  
       include: ["src"],  
       exclude: ["src/**/*.story.vue"],  
+      processor: "vue",  
       entryRoot: "src",  
       outDirs: "dist/types",  
     }),  
@@ -65,11 +67,16 @@ export default defineConfig({
     },  
     rolldownOptions: {  
       external,  
+      output: {  
+        exports: "named",  
+      },  
     },  
     minify: false,  
     sourcemap: true,  
   },  
-  histoire: { plugins: [HstVue()] },  
+  histoire: {  
+    plugins: [HstVue()],  
+  },  
   test: {  
     globals: true,  
     environment: "jsdom",  

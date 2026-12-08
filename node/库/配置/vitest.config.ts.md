@@ -15,6 +15,13 @@ export default defineConfig({
     globals: true,  
     environment: "node",  
     include: ["test/**/*.test.ts"],  
+    coverage: {  
+      provider: "v8",  
+      include: ["src/**/*.ts"],  
+      exclude: [  
+      ],  
+      reporter: ["text", "html"],  
+    },  
   },  
 });
 ```

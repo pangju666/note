@@ -2,12 +2,12 @@
 {  
   "extends": "@vue/tsconfig/tsconfig.json",  
   "compilerOptions": {  
-    "types": ["node", "vite/client", "vitest/globals"],  
     "paths": {  
       "@/*": ["./src/*"]  
-    }  
+    },  
+    "types": ["node", "vite/client", "vitest/globals"]  
   },  
-  "include": ["src/**/*", "types/**/*", "test/**/*", "vite.config.ts"],  
+  "include": ["src/**/*", "test/**/*", "vite.config.ts"],  
   "exclude": ["node_modules", "dist", ".histoire", "coverage"]  
 }
 ```
@@ -18,10 +18,17 @@
 {  
   "extends": "./tsconfig.json",  
   "compilerOptions": {  
+    "rootDir": "src",  
     "types": ["vite/client"]  
   },  
-  "include": ["src/**/*", "types/**/*"],  
-  "exclude": ["node_modules", "dist", "src/**/*.story.vue"]  
+  "include": ["src/**/*"],  
+  "exclude": [  
+    "node_modules",  
+    "dist",  
+    ".histoire",  
+    "coverage",  
+    "src/**/*.story.vue"  
+  ]  
 }
 ```
 
@@ -30,10 +37,6 @@
 ```json
 {  
   "extends": "./tsconfig.json",  
-  "compilerOptions": {  
-    "types": ["node", "vite/client", "vitest/globals"]  
-  },  
-  "include": ["test/**/*", "types/**/*"],  
+  "include": ["test/**/*", "vite.config.ts"],  
   "exclude": ["node_modules", "dist", ".histoire", "coverage"]  
 }
-```

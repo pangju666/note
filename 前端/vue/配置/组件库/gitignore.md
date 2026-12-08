@@ -27,10 +27,10 @@ pnpm-debug.log*
 .husky  
 .stylelintcache  
 qodana.yaml  
-src/assets/file  
 yalc.lock  
+.yalc  
   
-coverage、  
-.histoire/dist  
+coverage  
+.histoire  
 __screenshots__
 ```

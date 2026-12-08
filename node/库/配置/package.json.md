@@ -34,7 +34,7 @@
   ],  
   "sideEffects": false,  
   "engines": {  
-    "node": ">=20.19.0"  
+    "node": ">=22.12.0" 
   },  
   "publishConfig": {  
     "access": "public"  
@@ -58,9 +58,15 @@
     "test:coverage": "vitest run --coverage",  
     "eslint": "eslint . --fix",  
     "prettier": "prettier --write .",  
-    "prepublishOnly": "pnpm run build && pnpm run test"
+    "prepublishOnly": "pnpm run build && pnpm run test"  
   },  
-  "dependencies": {
+  "dependencies": {  
+    "@noble/hashes": "^2.4.0",  
+    "base64-js": "^1.5.1",  
+    "date-fns": "^4.4.0",  
+    "es-toolkit": "^1.53.2",  
+    "file-type": "^22.3.0",  
+    "node-forge": "^1.4.4"  
   },  
   "devDependencies": {  
     "@eslint/js": "^10.0.1",  
@@ -71,6 +77,7 @@
     "eslint-config-prettier": "^10.1.9",  
     "globals": "^17.15.0",  
     "husky": "^9.1.7",  
+    "jsdom": "^31.0.1",  
     "lint-staged": "^17.6.3",  
     "prettier": "^3.10.2",  
     "typescript": "^5.9.3",  

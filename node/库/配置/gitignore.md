@@ -25,5 +25,6 @@ pnpm-debug.log*
 *.sw?  
   
 .husky  
-qodana.yaml
+qodana.yaml  
+coverage
 ```

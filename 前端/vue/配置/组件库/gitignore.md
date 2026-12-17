@@ -32,5 +32,6 @@ yalc.lock
   
 coverage  
 .histoire  
+.vitest  
 __screenshots__
 ```

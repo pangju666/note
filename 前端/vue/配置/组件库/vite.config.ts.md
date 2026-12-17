@@ -5,24 +5,68 @@ import dts from "unplugin-dts/vite";
 import { HstVue } from "@histoire/plugin-vue";  
 import { createRequire } from "node:module";  
 import { fileURLToPath } from "node:url";  
+import { playwright } from "@vitest/browser-playwright";  
   
-const pkg = createRequire(import.meta.url)("./package.json") as {  
+const packageConfig = createRequire(import.meta.url)("./package.json") as {  
   dependencies?: Record<string, string>;  
   peerDependencies?: Record<string, string>;  
 };  
   
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));  
   
-const externalPkgs = [  
-  ...Object.keys(pkg.dependencies ?? {}),  
-  ...Object.keys(pkg.peerDependencies ?? {}),  
+const optionalRuntimePackages = [  
+  "@babylonjs/viewer",  
+  "@babylonjs/core",  
+  "@babylonjs/loaders",  
+  "@babylonjs/lite",  
+  "three",  
+  "@onlyoffice/document-editor-vue",  
+  "md-editor-v3",  
+  "vue3-json-viewer",  
+  "dxf-viewer",  
+  "viewerjs",  
+  "@videojs/html",  
+];  
+  
+const externalPackages = [  
+  ...Object.keys(packageConfig.dependencies ?? {}),  
+  ...Object.keys(packageConfig.peerDependencies ?? {}),  
+  ...optionalRuntimePackages,  
 ];  
   
 const external = (id: string) => {  
   if (/^node:/.test(id)) return true;  
+  if (externalPackages.some((p) => id === p || id.startsWith(`${p}/`)))  
+    return true;  
   if (/\.css$/.test(id)) return false;  
-  return externalPkgs.some((p) => id === p || id.startsWith(`${p}/`));  
-};  
+  return false;};  
+  
+const customElements = new Set([  
+  "video-player",  
+  "video-neutral-skin",  
+  "audio-player",  
+  "audio-skin",  
+  "media-i18n",  
+  "hls-audio",  
+  "hls-video",  
+  "babylon-viewer",  
+]);  
+  
+const browserProject = (  
+  name: string,  
+  browser: "chromium" | "firefox" | "webkit",  
+) => ({  
+  test: {  
+    name,  
+    include: ["test/browser/**/*.test.ts"],  
+    browser: {  
+      enabled: true,  
+      headless: true,  
+      // 使用 `playwright install` 下载的内置浏览器，无需 channel / executablePath      provider: playwright({}),  
+      instances: [{ browser, name: browser }],  
+    },  
+  },  
+});  
   
 export default defineConfig({  
   resolve: {  
@@ -38,22 +82,41 @@ export default defineConfig({
       },  
     },  
   },  
+  // Browser Mode 下 client 环境跳过 `test.deps.optimizer`，源码内动态 import 的  
+  // 可选运行时依赖需在顶层 optimizeDeps 显式纳入预打包，避免 dev 下走未打包源链挂起。  
+  optimizeDeps: {  
+    include: [  
+      "viewerjs",  
+      "@videojs/html",  
+      "@videojs/html/i18n",  
+      "@videojs/html/audio/player",  
+      "@videojs/html/audio/skin",  
+      "@videojs/html/media/hls-audio",  
+      "@videojs/html/video/player",  
+      "@videojs/html/video/neutral-skin",  
+      "@videojs/html/media/hls-video",  
+    ],  
+  },  
   plugins: [  
     vue({  
       template: {  
         compilerOptions: {  
-          isCustomElement: (tag) => tag.startsWith("babylon-"),  
+          isCustomElement: (tag) => customElements.has(tag),  
         },  
       },  
     }),  
-    dts({  
-      tsconfigPath: "./tsconfig.build.json",  
-      include: ["src"],  
-      exclude: ["src/**/*.story.vue"],  
-      processor: "vue",  
-      entryRoot: "src",  
-      outDirs: "dist/types",  
-    }),  
+    ...(process.env.HISTOIRE === "true"  
+      ? []  
+      : [  
+          dts({  
+            tsconfigPath: "./tsconfig.build.json",  
+            include: ["src"],  
+            exclude: ["src/**/*.story.vue"],  
+            processor: "vue",  
+            entryRoot: "src",  
+            outDirs: "dist/types",  
+          }),  
+        ]),  
   ],  
   build: {  
     target: "esnext",  
@@ -69,21 +132,42 @@ export default defineConfig({
       external,  
       output: {  
         exports: "named",  
+        dynamicImportInCjs: false,  
+        codeSplitting: false,  
       },  
     },  
     minify: false,  
-    sourcemap: true,  
+    sourcemap: false,  
   },  
   histoire: {  
     plugins: [HstVue()],  
+    routerMode: "hash",  
+    theme: {  
+      title: "file-viewer 示例",  
+    },  
+    viteNodeInlineDeps: [/naive-ui/, /vueuc/, /@vicons\/ionicons5/],  
+    vite: {  
+      //base: "/file-viewer",  
+    },  
   },  
   test: {  
     globals: true,  
-    environment: "jsdom",  
-    include: ["test/**/*.test.ts"],  
-    setupFiles: ["test/setup.ts"],  
     clearMocks: true,  
     restoreMocks: true,  
+    projects: [  
+      {  
+        test: {  
+          name: "unit",  
+          environment: "jsdom",  
+          include: ["test/**/*.test.ts"],  
+          exclude: ["test/browser/**"],  
+          setupFiles: ["test/setup.ts"],  
+        },  
+      },  
+      browserProject("browser-chromium", "chromium"),  
+      browserProject("browser-firefox", "firefox"),  
+      browserProject("browser-webkit", "webkit"),  
+    ],  
     coverage: {  
       provider: "v8",  
       include: ["src/**/*.{ts,vue}"],  

@@ -2,7 +2,7 @@
 {  
   "name": "@pangju666/file-viewer",  
   "private": false,  
-  "version": "1.1.0",  
+  "version": "2.0.0",  
   "author": "pangju666",  
   "description": "基于 Vue3 和 Naive UI 的高集成度文件预览组件",  
   "license": "Apache-2.0",  
@@ -53,30 +53,40 @@
     "build": "vite build",  
     "type-check": "vue-tsc --noEmit -p tsconfig.build.json",  
     "type-check:test": "vue-tsc --noEmit -p tsconfig.test.json",  
-    "test": "vitest run",  
+    "test": "pnpm run test:unit && pnpm run test:browser",  
+    "test:unit": "vitest run --project unit",  
+    "test:browser": "vitest run --project browser-chromium --project browser-firefox --project browser-webkit",  
+    "test:browser:chromium": "vitest run --project browser-chromium",  
+    "test:browser:firefox": "vitest run --project browser-firefox",  
+    "test:browser:webkit": "vitest run --project browser-webkit",  
     "test:coverage": "vitest run --coverage",  
     "story:dev": "histoire dev --host 0.0.0.0",  
+    "story:build": "histoire build --target static",  
+    "story:preview": "histoire preview",  
     "eslint": "eslint . --fix",  
     "prettier": "prettier --write ./**/*.{html,vue,js,ts,json,md}",  
     "stylelint": "stylelint ./**/*.{css,less,vue,html} --fix",  
     "prepublishOnly": "pnpm run type-check && pnpm run type-check:test && pnpm run test && pnpm run build"  
   },  
   "peerDependencies": {  
-    "@babylonjs/core": "9.38.1",  
-    "@babylonjs/loaders": "9.38.1",  
+    "@babylonjs/core": "^9.38.1",  
+    "@babylonjs/lite": "^1.23.0",  
+    "@babylonjs/loaders": "^9.38.1",  
     "@babylonjs/viewer": "^9.38.1",  
     "@onlyoffice/document-editor-vue": "^1.7.0",  
+    "@videojs/html": "10.8.0",  
     "dxf-viewer": "^1.0.51",  
     "md-editor-v3": "^7.1.2",  
-    "naive-ui": "^2.45.3",  
     "three": "^0.186.0",  
-    "video.js": "^8.23.7",  
     "viewerjs": "^1.15.2",  
-    "vue": "^3.3.0",  
+    "vue": "^3.5.16",  
     "vue3-json-viewer": "^2.4.1"  
   },  
   "peerDependenciesMeta": {  
     "@babylonjs/core": {  
+      "optional": true  
+    },  
+    "@babylonjs/lite": {  
       "optional": true  
     },  
     "@babylonjs/loaders": {  
@@ -88,6 +98,9 @@
     "@onlyoffice/document-editor-vue": {  
       "optional": true  
     },  
+    "@videojs/html": {  
+      "optional": true  
+    },  
     "dxf-viewer": {  
       "optional": true  
     },  
@@ -95,9 +108,6 @@
       "optional": true  
     },  
     "three": {  
-      "optional": true  
-    },  
-    "video.js": {  
       "optional": true  
     },  
     "viewerjs": {  
@@ -111,17 +121,21 @@
     "@pangju666/utils": "file:.yalc/@pangju666/utils",  
     "@vicons/ionicons5": "^0.13.0",  
     "es-toolkit": "^1.53.2",  
-    "file-type": "^22.3.0",  
+    "naive-ui": "^2.45.3",  
     "nanoid": "^6.0.2"  
   },  
   "devDependencies": {  
     "@eslint/js": "^10.0.1",  
     "@histoire/plugin-vue": "1.0.0-beta.6",  
+    "@onlyoffice/doceditor-types": "^9.3.1",  
     "@types/node": "22.12.0",  
     "@types/three": "^0.186.0",  
     "@vitejs/plugin-vue": "^6.1.1",  
-    "@vitest/coverage-v8": "4.1.12",  
+    "@vitest/browser": "^5.1.2",  
+    "@vitest/browser-playwright": "^5.1.2",  
+    "@vitest/coverage-v8": "5.1.2",  
     "@vue/language-core": "^3.4.1",  
+    "@vue/shared": "^3.5.47",  
     "@vue/test-utils": "^2.6.0",  
     "@vue/tsconfig": "^0.9.1",  
     "eslint": "^10.16.0",  
@@ -133,7 +147,7 @@
     "jsdom": "^31.0.1",  
     "less": "^4.9.1",  
     "lint-staged": "^17.7.0",  
-    "naive-ui": "^2.45.3",  
+    "playwright": "^1.66.0",  
     "prettier": "^3.10.2",  
     "stylelint": "^18.2.0",  
     "stylelint-config-recommended-less": "^5.0.1",  
@@ -144,7 +158,7 @@
     "typescript-eslint": "^8.74.0",  
     "unplugin-dts": "^1.1.2",  
     "vite": "^8.4.1",  
-    "vitest": "4.1.12",  
+    "vitest": "5.1.2",  
     "vue": "^3.5.47",  
     "vue-eslint-parser": "^10.4.2",  
     "vue-tsc": "^3.4.1"  

@@ -55,14 +55,15 @@ const customElements = new Set([
 const browserProject = (  
   name: string,  
   browser: "chromium" | "firefox" | "webkit",  
+  headless: boolean = true,  
 ) => ({  
   test: {  
     name,  
     include: ["test/browser/**/*.test.ts"],  
     browser: {  
       enabled: true,  
-      headless: true,  
-      // 使用 `playwright install` 下载的内置浏览器，无需 channel / executablePath      provider: playwright({}),  
+      headless: headless,  
+      provider: playwright({}),  
       instances: [{ browser, name: browser }],  
     },  
   },  
@@ -82,8 +83,6 @@ export default defineConfig({
       },  
     },  
   },  
-  // Browser Mode 下 client 环境跳过 `test.deps.optimizer`，源码内动态 import 的  
-  // 可选运行时依赖需在顶层 optimizeDeps 显式纳入预打包，避免 dev 下走未打包源链挂起。  
   optimizeDeps: {  
     include: [  
       "viewerjs",  

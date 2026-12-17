@@ -1,0 +1,66 @@
+```text
+# Normalize line endings to LF.  
+* text eol=lf  
+  
+# Ensure that line endings for multipart files in spring-web are not modified.  
+*.multipart -text  
+  
+# Ensure that line endings for DOS batch files are not modified.  
+*.bat -text  
+  
+# Font  
+*.ttf   binary  
+# DXF  
+*.dxf   binary  
+# PDF  
+*.pdf   binary  
+# OFFICE  
+*.doc   binary  
+*.docx  binary  
+*.xls   binary  
+*.xlsx  binary  
+*.ppt   binary  
+*.pptx  binary  
+# Image  
+*.jpeg  binary  
+*.jpg   binary  
+*.png   binary  
+*.gif   binary  
+*.webp  binary  
+*.tiff  binary  
+*.bmp   binary  
+*.ico   binary  
+*.heic  binary  
+*.avif  binary  
+# Audio  
+*.mp3   binary  
+*.m4a   binary  
+*.aac   binary  
+*.wav   binary  
+*.ogg   binary  
+*.flac  binary  
+*.opus  binary  
+*.wma   binary  
+*.aiff  binary  
+# Video  
+*.mov   binary  
+*.mp4   binary  
+*.mkv   binary  
+*.wmv   binary  
+*.mpeg  binary  
+*.webm  binary  
+*.m4v   binary  
+*.avi   binary  
+*.flv   binary  
+*.3gp   binary  
+*.ogg   binary  
+# Model  
+*.stl   binary  
+*.obj   binary  
+*.glb   binary  
+*.ply   binary  
+*.3mf   binary  
+*.usdz  binary  
+*.off   binary  
+*.fbx   binary
+```
